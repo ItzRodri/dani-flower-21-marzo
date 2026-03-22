@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Daniela — Con todo mi amor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400&display=swap');
+
+    :root {
+      --gold:  #F5C842;
+      --gold2: #E8A820;
+      --gold3: #FFE066;
+      --bg:    #060200;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      font-family: 'Lato', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── Stars ── */
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute; border-radius: 50%; background: #fff;
+      animation: twinkle var(--d) ease-in-out infinite alternate;
+      opacity: 0;
+    }
+    @keyframes twinkle { to { opacity: var(--op); } }
+
+    /* ── Floating petals ── */
+    .fp {
+      position: fixed; pointer-events: none; z-index: 0;
+      width: 12px; height: 16px;
+      border-radius: 70% 30% 70% 30% / 30% 70% 30% 70%;
+      background: radial-gradient(circle, #FFF176, #F9A825);
+      opacity: 0;
+      animation: fall var(--fd) linear var(--fs) infinite;
+    }
+    @keyframes fall {
+      0%   { opacity: 0;   transform: translateY(-20px) rotate(0deg); }
+      8%   { opacity: 0.6; }
+      92%  { opacity: 0.4; }
+      100% { opacity: 0;   transform: translateY(105vh) rotate(400deg) translateX(var(--fx)); }
+    }
+
+    /* ── Layout ── */
+    .scene {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center;
+      padding: 55px 20px 100px;
+      gap: 0;
+    }
+
+    /* ── Header ── */
+    header { text-align: center; margin-bottom: 10px; }
+    .subtitle {
+      font-size: 0.78rem; letter-spacing: 7px; text-transform: uppercase;
+      color: var(--gold2); opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-style: italic;
+      background: linear-gradient(135deg, #FFF9C4, var(--gold), var(--gold2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1.1;
+      opacity: 0; animation: fadeUp 1s ease 0.55s forwards;
+    }
+    .date-line {
+      margin-top: 10px; font-size: 0.75rem; letter-spacing: 5px;
+      color: rgba(255,255,255,0.35);
+      opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Rose container ── */
+    #roseWrap {
+      position: relative;
+      width: min(420px, 90vw);
+      margin: 0 auto;
+      /* glow that fades in after bloom */
+      animation: glowIn 1.5s ease 3.2s forwards;
+      opacity: 1;
+    }
+    @keyframes glowIn {
+      from { filter: drop-shadow(0 0 0px transparent); }
+      to   { filter: drop-shadow(0 0 40px rgba(245,200,66,0.45)); }
+    }
+    #roseWrap svg { width: 100%; height: auto; cursor: pointer; }
+    #roseWrap:hover svg {
+      filter: drop-shadow(0 0 50px rgba(255,230,80,0.7)) drop-shadow(0 0 80px rgba(245,200,66,0.4));
+      transition: filter 0.5s ease;
+    }
+
+    /* ── Bloom keyframes ── */
+    @keyframes growStem {
+      from { transform: scaleY(0); opacity: 0; }
+      to   { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes leafPop {
+      0%   { transform: scale(0); opacity: 0; }
+      65%  { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes sepalOpen {
+      0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+      70%  { transform: scale(1.08) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes petalUnfurl {
+      0%   { transform: scale(0) rotate(-25deg); opacity: 0; }
+      60%  { transform: scale(1.1) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0%   { fill: #FFD600; }
+      50%  { fill: #FFF176; }
+      100% { fill: #F9A825; }
+    }
+
+    /* ── Message card ── */
+    .card {
+      max-width: 620px; width: 100%;
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 22px;
+      padding: 46px 40px;
+      background: linear-gradient(135deg,
+        rgba(245,200,66,0.06) 0%,
+        rgba(6,2,0,0.55) 50%,
+        rgba(245,200,66,0.04) 100%);
+      backdrop-filter: blur(10px);
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 1.4s ease 3.6s forwards;
+      position: relative; overflow: hidden;
+      margin-top: -10px;
+    }
+    .card::before {
+      content: '';
+      position: absolute; inset: 0; border-radius: 22px;
+      background: radial-gradient(circle at 25% 15%, rgba(245,200,66,0.10), transparent 55%);
+      pointer-events: none;
+    }
+    .ornament { font-size: 1.8rem; letter-spacing: 10px; color: var(--gold); display: block; margin-bottom: 22px; }
+    .card p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      line-height: 2; color: rgba(255,255,255,0.87); font-style: italic;
+    }
+    .sig {
+      display: block; margin-top: 30px;
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      background: linear-gradient(90deg, #FFF9C4, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-weight: 700; letter-spacing: 2px;
+    }
+
+    footer {
+      margin-top: 55px; font-size: 0.8rem; letter-spacing: 4px;
+      color: rgb(255, 255, 255);
+
+      opacity: 0; animation: fadeUp 1s ease 4.2s forwards;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="fps"></div>
+
+<div class="scene">
+  <header>
+    <p class="subtitle">Un regalo especial para</p>
+    <h1>Daniela</h1>
+    <p class="date-line">21 de Marzo &nbsp;·&nbsp; Con todo mi amor</p>
+  </header>
+
+  <div id="roseWrap"></div>
+
+  <div class="card">
+    <span class="ornament">❧ ✦ ❧</span>
+    <p>
+      Las rosas amarillas nacen del sol,<br/>
+      y tú eres la luz que ilumina cada día mío.<br/><br/>
+      En cada pétalo hay un pensamiento tuyo,<br/>
+      en cada aroma, un recuerdo que atesoro.<br/><br/>
+      Gracias por existir, por reír,<br/>
+      por ser exactamente como eres.<br/><br/>
+      Hoy, mañana y siempre…<br/>
+      te quiero con todo lo que soy.
+    </p>
+    <span class="sig">— Solo tuyo ✦</span>
+  </div>
+
+  <footer>Hecho con amor &nbsp;·&nbsp; Para Dani, mi princesa hermosa</footer>
+</div>
+
+<script>
+/* ══════════════════════════════
+   STARS
+══════════════════════════════ */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 180; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.4 + 0.4;
+  s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*3+1.5).toFixed(1)}s;--op:${(Math.random()*0.65+0.15).toFixed(2)};animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+  starsEl.appendChild(s);
+}
+
+/* ══════════════════════════════
+   FLOATING PETALS
+══════════════════════════════ */
+const fpsEl = document.getElementById('fps');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'fp';
+  p.style.cssText = `left:${Math.random()*100}%;--fd:${(Math.random()*9+6).toFixed(1)}s;--fs:${(Math.random()*14+1).toFixed(1)}s;--fx:${(Math.random()*140-70).toFixed(0)}px;transform:rotate(${Math.random()*360}deg);`;
+  fpsEl.appendChild(p);
+}
+
+/* ══════════════════════════════
+   ROSE SVG BUILDER
+══════════════════════════════ */
+const ns = 'http://www.w3.org/2000/svg';
+const CX = 200, CY = 210; // rose center in viewBox
+
+function el(tag, attrs) {
+  const e = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  return e;
+}
+
+// Apply bloom animation to an SVG element
+// origin: CSS transform-origin relative to fill-box
+function bloom(element, keyframe, duration, delay, easing = 'cubic-bezier(.34,1.56,.64,1)', origin = '50% 100%') {
+  element.style.cssText += `
+    transform-box: fill-box;
+    transform-origin: ${origin};
+    opacity: 0;
+    animation: ${keyframe} ${duration}s ${easing} ${delay}s forwards;
+  `;
+  // Add shimmer after bloom ends
+  if (keyframe === 'petalUnfurl') {
+    setTimeout(() => {
+      element.style.animation += `, shimmer 3.5s ease-in-out infinite alternate`;
+    }, (delay + duration) * 1000 + 50);
+  }
+}
+
+// Add a petal: draws petal pointing UP from (CX,CY), rotates group around rose center
+function addPetal(parent, pathD, rotDeg, fillId, delay, strokeOp = 0.3) {
+  const g = el('g', { transform: `rotate(${rotDeg}, ${CX}, ${CY})` });
+  const p = el('path', {
+    d: pathD,
+    fill: `url(#${fillId})`,
+    stroke: `rgba(180,120,0,${strokeOp})`,
+    'stroke-width': '0.8',
+    'stroke-linejoin': 'round'
+  });
+  bloom(p, 'petalUnfurl', 0.75, delay);
+  g.appendChild(p);
+  parent.appendChild(g);
+}
+
+function buildRose() {
+  const svg = el('svg', { viewBox: '0 0 400 480', xmlns: ns });
+
+  /* ── DEFS ── */
+  const defs = el('defs', {});
+
+  // Main petal gradient
+  const pg = el('radialGradient', { id: 'pg', cx: '35%', cy: '30%', r: '72%' });
+  [['0%','#FFFDE7'],['25%','#FFF59D'],['55%','#FFD600'],['85%','#F9A825'],['100%','#E65100']].forEach(([o,c]) => {
+    const s = el('stop', { offset: o, 'stop-color': c }); pg.appendChild(s);
+  });
+  defs.appendChild(pg);
+
+  // Inner petal gradient (lighter center)
+  const ig = el('radialGradient', { id: 'ig', cx: '40%', cy: '35%', r: '68%' });
+  [['0%','#FFFFF0'],['30%','#FFFDE7'],['60%','#FFE57F'],['100%','#FFB300']].forEach(([o,c]) => {
+    const s = el('stop', { offset: o, 'stop-color': c }); ig.appendChild(s);
+  });
+  defs.appendChild(ig);
+
+  // Stem gradient
+  const sg = el('linearGradient', { id: 'stemg', x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+  [['0%','#1B5E20'],['50%','#388E3C'],['100%','#2E7D32']].forEach(([o,c]) => {
+    const s = el('stop', { offset: o, 'stop-color': c }); sg.appendChild(s);
+  });
+  defs.appendChild(sg);
+
+  // Sepal gradient
+  const sep_g = el('radialGradient', { id: 'sepg', cx: '50%', cy: '30%', r: '70%' });
+  [['0%','#4CAF50'],['100%','#1B5E20']].forEach(([o,c]) => {
+    const s = el('stop', { offset: o, 'stop-color': c }); sep_g.appendChild(s);
+  });
+  defs.appendChild(sep_g);
+
+  // Glow filter
+  const flt = el('filter', { id: 'glow', x: '-30%', y: '-30%', width: '160%', height: '160%' });
+  const fe1 = el('feGaussianBlur', { stdDeviation: '4', result: 'blur' });
+  const fe2 = el('feComposite', { in: 'SourceGraphic', in2: 'blur', operator: 'over' });
+  flt.appendChild(fe1); flt.appendChild(fe2);
+  defs.appendChild(flt);
+
+  svg.appendChild(defs);
+
+  /* ── STEM ── */
+  const stemPath = el('path', {
+    d: `M ${CX},${CY+12} C ${CX-14},${CY+70} ${CX+18},${CY+145} ${CX+4},${CY+210} C ${CX-8},${CY+250} ${CX},${CY+265}`,
+    fill: 'none',
+    stroke: 'url(#stemg)',
+    'stroke-width': '9',
+    'stroke-linecap': 'round'
+  });
+  stemPath.style.cssText = `
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    opacity: 0;
+    animation: growStem 0.9s ease-out 0.5s forwards;
+  `;
+  svg.appendChild(stemPath);
+
+  /* ── LEAVES ── */
+  // Leaf left
+  const ll = el('path', {
+    d: `M ${CX},${CY+120} C ${CX-55},${CY+95} ${CX-80},${CY+110} ${CX-70},${CY+140} C ${CX-62},${CY+160} ${CX-20},${CY+155} ${CX},${CY+120} Z`,
+    fill: '#2E7D32', stroke: '#1B5E20', 'stroke-width': '0.8'
+  });
+  bloom(ll, 'leafPop', 0.6, 1.05, 'cubic-bezier(.34,1.56,.64,1)', `${CX}px ${CY+120}px`);
+  svg.appendChild(ll);
+
+  // Leaf vein left
+  const lv = el('path', {
+    d: `M ${CX},${CY+120} C ${CX-30},${CY+115} ${CX-55},${CY+125} ${CX-70},${CY+140}`,
+    fill: 'none', stroke: '#1B5E20', 'stroke-width': '0.8', 'stroke-opacity': '0.6'
+  });
+  bloom(lv, 'leafPop', 0.6, 1.05, 'cubic-bezier(.34,1.56,.64,1)', `${CX}px ${CY+120}px`);
+  svg.appendChild(lv);
+
+  // Leaf right
+  const lr = el('path', {
+    d: `M ${CX+5},${CY+165} C ${CX+55},${CY+140} ${CX+85},${CY+150} ${CX+78},${CY+182} C ${CX+70},${CY+205} ${CX+25},${CY+198} ${CX+5},${CY+165} Z`,
+    fill: '#388E3C', stroke: '#1B5E20', 'stroke-width': '0.8'
+  });
+  bloom(lr, 'leafPop', 0.55, 1.2, 'cubic-bezier(.34,1.56,.64,1)', `${CX+5}px ${CY+165}px`);
+  svg.appendChild(lr);
+
+  const rv = el('path', {
+    d: `M ${CX+5},${CY+165} C ${CX+35},${CY+158} ${CX+60},${CY+164} ${CX+78},${CY+182}`,
+    fill: 'none', stroke: '#1B5E20', 'stroke-width': '0.8', 'stroke-opacity': '0.6'
+  });
+  bloom(rv, 'leafPop', 0.55, 1.2, 'cubic-bezier(.34,1.56,.64,1)', `${CX+5}px ${CY+165}px`);
+  svg.appendChild(rv);
+
+  /* ── SEPALS ── */
+  // 5 sepals at the base of the flower
+  const sepalPath = `M ${CX},${CY+12} C ${CX-15},${CY-5} ${CX-20},${CY-18} ${CX-8},${CY-28} C ${CX-2},${CY-33} ${CX+5},${CY-28} ${CX},${CY+12} Z`;
+  [0, 72, 144, 216, 288].forEach((angle, i) => {
+    const g = el('g', { transform: `rotate(${angle}, ${CX}, ${CY})` });
+    const s = el('path', { d: sepalPath, fill: 'url(#sepg)', stroke: '#1B5E20', 'stroke-width': '0.6' });
+    bloom(s, 'sepalOpen', 0.45, 1.25 + i * 0.07);
+    g.appendChild(s);
+    svg.appendChild(g);
+  });
+
+  /* ══ PETALS ══ */
+  /* Ring 0 — core (4 petals, tiny, very upright, tight spiral feel) */
+  const core = `M ${CX},${CY} C ${CX-14},${CY-6} ${CX-16},${CY-30} ${CX-6},${CY-44} C ${CX-2},${CY-50} ${CX+2},${CY-50} ${CX+6},${CY-44} C ${CX+16},${CY-30} ${CX+14},${CY-6} ${CX},${CY} Z`;
+  [0, 90, 180, 270].forEach((a, i) => addPetal(svg, core, a, 'ig', 1.6 + i * 0.09));
+
+  /* Ring 1 — inner (5 petals, 72° apart, 68px tall) */
+  const inner = `M ${CX},${CY} C ${CX-20},${CY-8} ${CX-25},${CY-40} ${CX-10},${CY-62} C ${CX-4},${CY-72} ${CX+4},${CY-72} ${CX+10},${CY-62} C ${CX+25},${CY-40} ${CX+20},${CY-8} ${CX},${CY} Z`;
+  [36, 108, 180, 252, 324].forEach((a, i) => addPetal(svg, inner, a, 'ig', 1.95 + i * 0.1));
+
+  /* Ring 2 — mid-inner (6 petals, 60° apart, 92px tall) */
+  const mid1 = `M ${CX},${CY} C ${CX-27},${CY-10} ${CX-34},${CY-52} ${CX-14},${CY-84} C ${CX-5},${CY-98} ${CX+5},${CY-98} ${CX+14},${CY-84} C ${CX+34},${CY-52} ${CX+27},${CY-10} ${CX},${CY} Z`;
+  [0, 60, 120, 180, 240, 300].forEach((a, i) => addPetal(svg, mid1, a, 'pg', 2.35 + i * 0.1));
+
+  /* Ring 3 — mid-outer (6 petals, 60° apart, 115px tall, wider) */
+  const mid2 = `M ${CX},${CY} C ${CX-34},${CY-12} ${CX-44},${CY-62} ${CX-18},${CY-105} C ${CX-7},${CY-120} ${CX+7},${CY-120} ${CX+18},${CY-105} C ${CX+44},${CY-62} ${CX+34},${CY-12} ${CX},${CY} Z`;
+  [30, 90, 150, 210, 270, 330].forEach((a, i) => addPetal(svg, mid2, a, 'pg', 2.9 + i * 0.1));
+
+  /* Ring 4 — outer (5 petals, 72° apart, 136px tall, even wider, more spread) */
+  const outer = `M ${CX},${CY} C ${CX-40},${CY-14} ${CX-58},${CY-74} ${CX-24},${CY-126} C ${CX-10},${CY-144} ${CX+10},${CY-144} ${CX+24},${CY-126} C ${CX+58},${CY-74} ${CX+40},${CY-14} ${CX},${CY} Z`;
+  [18, 90, 162, 234, 306].forEach((a, i) => addPetal(svg, outer, a, 'pg', 3.5 + i * 0.11, 0.25));
+
+  /* ── Stamens / center dot glow ── */
+  const centerGlow = el('circle', { cx: CX, cy: CY, r: '14', fill: '#FFF9C4' });
+  bloom(centerGlow, 'sepalOpen', 0.4, 1.5, 'ease-out', '50% 50%');
+  svg.appendChild(centerGlow);
+
+  const centerDot = el('circle', { cx: CX, cy: CY, r: '7', fill: '#FFFDE7' });
+  bloom(centerDot, 'sepalOpen', 0.35, 1.6, 'ease-out', '50% 50%');
+  svg.appendChild(centerDot);
+
+  return svg;
+}
+
+document.getElementById('roseWrap').appendChild(buildRose());
+</script>
+</body>
+</html>
